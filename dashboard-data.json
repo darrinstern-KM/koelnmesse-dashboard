@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-11-28T08:06:59-06:00",
-  "dailyBrief": "2 out Mon (Leslie, Pavina) · Winter Meeting in 9 days · Informa buys Clarion, organizer field consolidates · Bears 39-35 over Lions · watch: Hormuz tensions",
+  "lastUpdated": "2026-11-29T09:55:00-06:00",
+  "dailyBrief": "2 out Mon (Leslie, Pavina) · Winter Meeting in 8 days · Houthi strikes rattle Gulf, gut Riyadh event season · Bulls edge Pacers 108-107",
   "ooo": [
     { "name": "Leslie", "status": "OOO", "until": "2026-12-01" },
     { "name": "Pavina", "status": "OOO", "until": "2026-12-01" },
@@ -19,15 +19,15 @@
     { "name": "Cathy", "status": "OOO", "until": "2026-12-25" }
   ],
   "topNews": {
-    "world":   { "headline": "Drone strike in Kuwait kills two Italian Rheinmetall technicians; Iran denies role as Gulf shipping tensions rise", "source": "10 Things Global News", "time": "Yesterday" },
-    "germany": { "headline": "Bundestag passes Germany's 2027 federal budget with record borrowing and an electricity tax U-turn", "source": "The Local Germany", "time": "Yesterday" },
-    "chicago": { "headline": "New FAA rules could limit takeoffs at O'Hare and Midway during the busy Thanksgiving travel weekend", "source": "Chicago Sun-Times", "time": "This week" },
-    "sports":  { "headline": "Bears rally past Lions 39-35 on Thanksgiving to take sole possession of first in the NFC North", "source": "Shaw Local", "time": "Yesterday" }
+    "world":   { "headline": "Saudi-led coalition strikes Houthi targets as the Iran-backed group vows to hit key Red Sea ports", "source": "CNBC", "time": "Today" },
+    "germany": { "headline": "Cheaper power, pricier spirits: how Germany's newly passed 2027 federal budget will hit households", "source": "The Local Germany", "time": "This week" },
+    "chicago": { "headline": "Mayor Johnson revises 2027 budget but keeps head tax and lease tax hike as Council standoff drags on", "source": "Crain's Chicago Business", "time": "This week" },
+    "sports":  { "headline": "Buzelis caps 17-point comeback as Bulls edge Pacers 108-107 for third straight win", "source": "ESPN", "time": "Yesterday" }
   },
   "industryNews": [
-    { "title": "Clarion CEO Lisa Hannant: Informa acquisition marks 'incredibly exciting' next chapter after 20+ years under PE", "source": "TSNN", "date": "2026-11-25" },
-    { "title": "Meadowlands Convention Center project moves forward after assessment reveals high demand", "source": "Trade Show Executive", "date": "2026-11-25" },
-    { "title": "12 hotel openings that could change where conventions go through 2030", "source": "Skift Meetings", "date": "2026-11-25" }
+    { "title": "Houthi attacks gut Riyadh's peak events and travel season", "source": "Skift", "date": "2026-11-26" },
+    { "title": "12 hotel openings that could change where conventions go through 2030", "source": "Skift Meetings", "date": "2026-11-25" },
+    { "title": "Is the global exhibition industry on a regionalizing path?", "source": "TSNN", "date": "2026-11-24" }
   ],
   "kmNews": []
 }
