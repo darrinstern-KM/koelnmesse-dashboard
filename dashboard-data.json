@@ -1,33 +1,35 @@
 {
-  "lastUpdated": "2026-11-29T09:55:00-06:00",
-  "dailyBrief": "2 out Mon (Leslie, Pavina) · Winter Meeting in 8 days · Houthi strikes rattle Gulf, gut Riyadh event season · Bulls edge Pacers 108-107",
+  "lastUpdated": "2026-11-30T15:45:00-06:00",
+  "dailyBrief": "2 out today (Leslie, Pavina) · all-hands Winter Meeting Dec 7-9 · Böse joins Steinmeier Africa delegation ahead of Anuga Select SA · Chicago budget stalemate",
   "ooo": [
-    { "name": "Leslie", "status": "OOO", "until": "2026-12-01" },
-    { "name": "Pavina", "status": "OOO", "until": "2026-12-01" },
-    { "name": "George", "status": "OOO", "until": "2026-12-02" },
-    { "name": "Robin", "status": "OOO until 9:30am EST", "until": "2026-12-03" },
-    { "name": "Robin", "status": "OOO until 10am EST", "until": "2026-12-04" },
-    { "name": "George", "status": "OOO", "until": "2026-12-04" },
-    { "name": "Cathy", "status": "OOO", "until": "2026-12-04" },
-    { "name": "George", "status": "OOO", "until": "2026-12-11" },
-    { "name": "Cathy", "status": "OOO", "until": "2026-12-11" },
-    { "name": "Kym", "status": "Half day OOO", "until": "2026-12-11" },
-    { "name": "Cathy", "status": "OOO", "until": "2026-12-18" },
-    { "name": "George", "status": "OOO", "until": "2026-12-18" },
-    { "name": "George", "status": "OOO", "until": "2026-12-24" },
-    { "name": "Kasia", "status": "Vacation", "until": "2026-12-24" },
-    { "name": "Cathy", "status": "OOO", "until": "2026-12-25" }
+    {"name": "Leslie", "status": "OOO", "until": "2026-12-01"},
+    {"name": "Pavina", "status": "OOO", "until": "2026-12-01"},
+    {"name": "George", "status": "OOO", "until": "2026-12-02"},
+    {"name": "Robin", "status": "Late start (OOO until ~10am ET)", "until": "2026-12-04"},
+    {"name": "George", "status": "OOO", "until": "2026-12-04"},
+    {"name": "Cathy", "status": "OOO", "until": "2026-12-04"},
+    {"name": "George", "status": "OOO", "until": "2026-12-11"},
+    {"name": "Cathy", "status": "OOO", "until": "2026-12-11"},
+    {"name": "Kym", "status": "Half day", "until": "2026-12-11"},
+    {"name": "Cathy", "status": "OOO", "until": "2026-12-18"},
+    {"name": "George", "status": "OOO", "until": "2026-12-18"},
+    {"name": "George", "status": "OOO", "until": "2026-12-24"},
+    {"name": "Kasia", "status": "Vacation", "until": "2026-12-24"},
+    {"name": "Cathy", "status": "OOO", "until": "2026-12-25"},
+    {"name": "Kasia", "status": "Vacation", "until": "2026-12-29"}
   ],
   "topNews": {
-    "world":   { "headline": "Saudi-led coalition strikes Houthi targets as the Iran-backed group vows to hit key Red Sea ports", "source": "CNBC", "time": "Today" },
-    "germany": { "headline": "Cheaper power, pricier spirits: how Germany's newly passed 2027 federal budget will hit households", "source": "The Local Germany", "time": "This week" },
-    "chicago": { "headline": "Mayor Johnson revises 2027 budget but keeps head tax and lease tax hike as Council standoff drags on", "source": "Crain's Chicago Business", "time": "This week" },
-    "sports":  { "headline": "Buzelis caps 17-point comeback as Bulls edge Pacers 108-107 for third straight win", "source": "ESPN", "time": "Yesterday" }
+    "world": {"headline": "Kremlin expects new Ukraine-US-Russia peace talks before year-end; no date or European role agreed yet", "source": "h.ua", "time": "Today"},
+    "germany": {"headline": "Bundestag passes 2027 budget: €556bn spending, €123bn borrowed; sugar tax coming in 2028", "source": "The Local Germany", "time": "Friday"},
+    "chicago": {"headline": "28 aldermen call Mayor Johnson's $17.6B 2027 budget 'dead in the water' as head-tax standoff drags on", "source": "WTTW", "time": "This week"},
+    "sports": {"headline": "Bears stun Lions 39-35 on Thanksgiving with last-second TD, take over first place in NFC North", "source": "ESPN", "time": "Thursday"}
   },
   "industryNews": [
-    { "title": "Houthi attacks gut Riyadh's peak events and travel season", "source": "Skift", "date": "2026-11-26" },
-    { "title": "12 hotel openings that could change where conventions go through 2030", "source": "Skift Meetings", "date": "2026-11-25" },
-    { "title": "Is the global exhibition industry on a regionalizing path?", "source": "TSNN", "date": "2026-11-24" }
+    {"title": "FLIBS 2026: $1.72 billion in vessel inventory, luxury experiences and a future in RefitX", "source": "TSNN", "date": "2026-11-30"},
+    {"title": "12 hotel openings that could change where conventions go through 2030", "source": "Skift Meetings", "date": "2026-11-25"},
+    {"title": "Clarion CEO Lisa Hannant: Informa acquisition marks next chapter after 20+ years under PE", "source": "TSNN", "date": "2026-11-25"}
   ],
-  "kmNews": []
+  "kmNews": [
+    {"title": "Koelnmesse builds bridges to Africa: CEO Böse joins Steinmeier delegation; Anuga Select South Africa set for June 2027", "source": "Die Wirtschaft Köln", "date": "2026-11-30"}
+  ]
 }
