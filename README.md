@@ -1,6 +1,6 @@
 # Koelnmesse Inc. — Chicago Office TV Dashboard
 
-**Version 2.0** · Maintained by the Chicago Office · Owner: Darrin Stern (Managing Director)
+**Version 5.0** · Maintained by the Chicago Office · Owner: Darrin Stern (Managing Director)
 
 A single-page, live office dashboard designed for continuous display on the 75" TV in the Chicago office (Amazon Fire TV Stick 4K Max). Combines team calendar, upcoming Koelnmesse shows, live weather + FX, industry + press headlines, top news across four regions, quote/word of the day, a live Sky News video feed, and a rolling news ticker — all on one 1920×1080 screen designed to be read from across the room.
 
@@ -13,9 +13,10 @@ A single-page, live office dashboard designed for continuous display on the 75" 
 The dashboard is designed to answer four questions instantly for anyone walking past the TV:
 
 1. **Who's around today?** → Team Calendar block (birthdays, work anniversaries, office closed, out of office)
-2. **What Koelnmesse shows are coming up?** → Upcoming Shows column + rotating Featured Show spotlight
-3. **What's happening in the world / Germany / Chicago / sports?** → 4 top-news cards + Sky News PIP
-4. **What's happening in our industry and at Koelnmesse HQ?** → Trade Show News + Koelnmesse News + live ticker
+2. **Where do we stand on sales?** → Office Overview (2026 final vs 2027 booked) + the 2026 Results → 2027 track, by show
+3. **What Koelnmesse shows are coming up?** → Koelnmesse Worldwide show wall (bottom right, the one upcoming-shows view)
+4. **What's happening in the world / Germany / Chicago / sports?** → 4 top-news cards + Sky News PIP
+5. **What's happening in our industry and at Koelnmesse HQ?** → Trade Show News + Koelnmesse News + live ticker
 
 Plus ambient context: local time in Chicago and Köln, current weather in both cities, live USD/EUR ↔ EUR/USD FX, Quote of the Day, Wort des Tages (German Word of the Day).
 
@@ -25,24 +26,21 @@ Plus ambient context: local time in Chicago and Köln, current weather in both c
 ┌────────────────────────────────────────────────────────────────────────┐
 │  [Koelnmesse logo] Chicago Office · Live Dashboard    Chicago  Köln    │  header
 ├────────────┬──────────────────┬────────────────────┬───────────────────┤
-│ Weather    │ Trade Show News  │ Upcoming Shows     │ Team Calendar     │
-│ (Chi, Köln)│ (from JSON)      │ (5 shows w/ logos) │ • Birthdays       │
+│ Weather    │ Trade Show News  │ 2026 → 2027 track  │ Team Calendar     │
+│ (Chi, Köln)│ (from JSON)      │ (by show, rotates) │ • Birthdays       │
 │            ├──────────────────┤                    │ • Anniversaries   │
-│ Markets    │ Koelnmesse News  │                    │ • Office Closed   │
-│ (USD/EUR)  │ (from JSON)      │                    │ • Out of Office   │
-│ ┌────────┐ │                  │                    │                   │
-│ │Feature ├─┘                  │                    │                   │
-│ │Show    │  (spotlight card rotates every 45s)     │                   │
-│ │Spotlight│                                        │                   │
-│ └────────┘                                         │                   │
+│ Office     │ Koelnmesse News  │                    │ • Office Closed   │
+│ Overview   │ (from JSON)      │                    │ • Out of Office   │
+│ 2026 final │                  │                    │                   │
+│ 2027 booked│                  │                    │                   │
 ├────────────┬──────────────────┬────────────────────┼───────────────────┤
 │ Quote      │ Word of the Day  │ [World][Germany]   │  ┌──────────────┐ │
-│ of the Day │ (Wort des Tages) │ [Chicago][Sports]  │  │ Sky News PIP │ │
-│            │                  │ (4 top-news cards) │  │ + CC         │ │
+│ of the Day │ (Wort des Tages) │ [Chicago][Sports]  │  │ Show wall    │ │
+│            │                  │ (4 top-news cards) │  │ (upcoming)   │ │
 ├────────────┴──────────────────┴────────────────────┴──┴──────────────┴─┤
 │ ● LIVE  [ticker: industry + Koelnmesse press headlines, dated]        │  ticker
 └────────────────────────────────────────────────────────────────────────┘
-                                              v2.0 · synced [timestamp]
+                                              v5.0 · synced [timestamp]
 ```
 
 ---
@@ -99,7 +97,8 @@ Only two files matter. Everything else is documentation.
 | File | Purpose | Who updates it |
 |---|---|---|
 | `dashboard.html` | The entire app — HTML, CSS, JS in one file. ~92KB, ~2,300 lines. | Manually, when features change (versioned) |
-| `dashboard-data.json` | ~3KB — OOO + top news + industry news + Koelnmesse press | Auto-updated daily at 6am CT by the scheduled sync |
+| `dashboard-data.json` | OOO + top news + industry news + Koelnmesse press + `upcomingShows` | Daily 6am CT sync (rewrites the whole file); monthly show sync (replaces `upcomingShows`) |
+| `sales-data.json` | 2026 results and 2027 booked sqm, office totals and by show (Handicraft + outside the US) | Manually, from each KM Sales Report (about every 3 weeks). Neither sync touches it |
 | `README.md` | This file | Manually |
 
 **Local working copies** live on the Managing Director's Mac at `/Users/darrinstern/Documents/Claude/Projects/Managing Director/`. The scheduled task writes local copies as backups after each successful GitHub push.
@@ -123,6 +122,12 @@ Only two files matter. Everything else is documentation.
 ---
 
 ## How to update
+
+**Sales figures (`sales-data.json`), after each KM Sales Report:**
+1. `office` holds the headline numbers from the report's KPI cards and Manager Summary.
+2. `handicraft.shows[]` and `international.shows[]` hold one entry per show: `y2026` and `y2027` as `{ goal, sold }` (sqm, or sq ft for US Handicraft shows via `unit`). Use `null` for a year the show is not held, plus `note2026` / `note2027` for the label shown in its place.
+3. Keep `international.shows[]` sorted by goal, largest first; the track pages through it 9 shows at a time.
+4. Sales data lives in its own file because the daily sync rewrites `dashboard-data.json` whole and has dropped extra keys before (the v4.0 `salesReport` key was lost on Nov 3).
 
 **Content changes only (fastest — no rebuild):**
 
@@ -167,6 +172,8 @@ Edit `CONFIG.holidays[]`. Review each January.
 
 | Version | Date | Notes |
 |---|---|---|
+| **v5.0** | 2026-12-07 | 2026 Results → 2027 track by show (Handicraft page + paged shows outside the US), Office Overview rebuilt as 2026 final vs 2027 booked, sales data moved to `sales-data.json`; Upcoming Shows column and Featured Show spotlight removed so upcoming shows appear once (show wall); globe.gl dropped |
+| v4.x | Nov 2026 | Sales Report Office Overview, live-show ribbon, JSON show list, last-good fallbacks |
 | **v2.0** | 2026-09-03 | JSON schema mismatch fix (accepts old + new shapes); ticker de-duped vs news cards (now shows industry + KM press with date labels); Sky News replaces NBC News NOW; version badge added; 3am Chicago reload trigger added; repo migrated from personal `darrinstern` to `darrinstern-KM`; wired via new Zapier connection |
 | v1.x | May–Aug 2026 | Iterative build: TV channel iterations (Bloomberg → Yahoo Finance → NBC → Sky), social wall added then replaced by Featured Show Spotlight, viewport diagnostic added and removed, Wort des Tages truncation fixes, layout restructure for PIP + news row, JSON-driven data pipeline (moved OOO + news off client-side RSS), Zapier SharePoint pipeline (later replaced by GitHub Pages), favicon added, anti-sleep Wake Lock + heartbeat added, Bloomberg captions forcer, 3-tier logo strategy (real logos → favicon@256 → wordmark fallback) |
 | v1.0 | May 2026 | Initial one-page dashboard: weather, markets, industry news, KM news, upcoming shows, team calendar |
