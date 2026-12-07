@@ -127,7 +127,7 @@
   /* ---------- Main grid ---------- */
   .main {
     display: grid;
-    grid-template-columns: 0.95fr 1.3fr 1.25fr 1.1fr;
+    grid-template-columns: 0.95fr 1.12fr 1.6fr 1.05fr;   /* v5.0: col 3 is the 2026 → 2027 results track */
     grid-template-rows: 1fr 1fr;
     gap: 10px;
     min-height: 0;
@@ -241,84 +241,6 @@
     text-align: right;
   }
 
-  /* ---------- v4.0 Sales Report Office Overview (replaces Markets) ---------- */
-  .sales-report { display: flex; flex-direction: column; gap: 6px; }
-  .sr-hero {
-    background: var(--km-surface-2);
-    border-left: 3px solid var(--km-green);
-    border-radius: 6px;
-    padding: 8px 12px;
-    position: relative;
-  }
-  .sr-hero-label {
-    font-size: 10px; color: var(--km-text-dim);
-    text-transform: uppercase; letter-spacing: 1.8px; font-weight: 700;
-  }
-  .sr-hero-value {
-    font-size: 30px; font-weight: 900; color: var(--km-green);
-    font-variant-numeric: tabular-nums; line-height: 1.05;
-  }
-  .sr-hero-sub {
-    font-size: 10px; color: var(--km-text-dim);
-    letter-spacing: 0.5px; margin-top: 2px;
-  }
-  .sr-grid {
-    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px;
-  }
-  .sr-cell {
-    background: var(--km-surface-2);
-    border-left: 3px solid var(--km-gold);
-    border-radius: 6px;
-    padding: 6px 8px;
-    min-width: 0;
-  }
-  .sr-cell-label {
-    font-size: 8.5px; color: var(--km-text-dim);
-    text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .sr-cell-value {
-    font-size: 15px; font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    color: var(--km-text); line-height: 1.1;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .sr-cell-gap { border-left-color: var(--km-red-glow); }
-  .sr-cell-gap .sr-cell-value.neg { color: var(--km-red-glow); }
-  .sr-cell-gap .sr-cell-value.pos { color: var(--km-green); }
-  .sr-total {
-    background: var(--km-surface-2);
-    border-left: 3px solid var(--km-blue);
-    border-radius: 6px;
-    padding: 7px 10px;
-  }
-  .sr-total-label {
-    font-size: 9px; color: var(--km-text-dim);
-    text-transform: uppercase; letter-spacing: 1.3px; font-weight: 700;
-  }
-  .sr-total-value {
-    font-size: 16px; font-weight: 800; color: var(--km-text);
-    font-variant-numeric: tabular-nums; line-height: 1.1;
-  }
-  .sr-total-unit { font-size: 10px; color: var(--km-text-dim); font-weight: 500; margin-left: 2px; }
-  .sr-total-sub {
-    font-size: 9px; color: var(--km-text-dim);
-    margin-top: 2px; line-height: 1.3;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .sr-attribution { text-align: right; margin-top: 2px; }
-  .sr-badge {
-    display: inline-block;
-    background: var(--km-green);
-    color: #ffffff;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-    padding: 3px 9px;
-    border-radius: 4px;
-    text-transform: uppercase;
-  }
-
   /* ---------- v4.0 "We're there now" live-show ribbon ---------- */
   /* Only appears when a Koelnmesse show is currently in progress.
      Collapses to zero height when hidden so grid math stays stable. */
@@ -369,112 +291,6 @@
     letter-spacing: 1.5px; text-transform: uppercase;
     background: rgba(0,0,0,0.3); padding: 3px 10px; border-radius: 3px;
     flex-shrink: 0;
-  }
-
-  /* ---------- Featured Show Spotlight ---------- */
-  /* Cycles every 45s through upcoming shows. Big logo, brand color
-     background, key stats, countdown. Higher signal than a social feed. */
-  .spotlight {
-    margin-top: 14px;
-    flex: 1;
-    min-height: 200px;
-    display: flex;
-    flex-direction: column;
-    border-radius: 6px;
-    overflow: hidden;
-    position: relative;
-    background: var(--km-surface-2);
-    border-left: 3px solid var(--km-red);
-    transition: border-left-color 0.6s ease-in-out;
-  }
-  .spotlight-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 6px 10px;
-    background: var(--km-surface-3);
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    flex-shrink: 0;
-  }
-  .spotlight-header .pulse {
-    color: var(--km-red-glow);
-    margin-right: 6px;
-    animation: pulse 2s ease-in-out infinite;
-  }
-  .spotlight-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 14px 14px 12px;
-    position: relative;
-    text-align: center;
-    background-size: cover;
-    background-position: center;
-    transition: background 0.8s ease-in-out;
-  }
-  .spotlight-body::before {
-    /* Dark overlay so text stays readable on any brand color */
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%);
-    z-index: 1;
-  }
-  .spotlight-body > * { position: relative; z-index: 2; }
-  .spotlight-logo {
-    max-width: 78%;
-    max-height: 68px;
-    object-fit: contain;
-    margin-bottom: 6px;
-    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
-    animation: spotlightIn 0.6s ease-out;
-  }
-  .spotlight-name {
-    font-size: 15px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    color: #fff;
-    margin-bottom: 2px;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.7);
-  }
-  .spotlight-sub {
-    font-size: 10px;
-    color: rgba(255,255,255,0.8);
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 8px;
-  }
-  .spotlight-date {
-    font-size: 12px;
-    font-weight: 800;
-    color: #fff;
-    letter-spacing: 0.5px;
-  }
-  .spotlight-countdown {
-    font-size: 24px;
-    font-weight: 900;
-    color: #fff;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
-    margin-top: 6px;
-    line-height: 1;
-  }
-  .spotlight-countdown .unit {
-    font-size: 10px;
-    font-weight: 700;
-    color: rgba(255,255,255,0.85);
-    letter-spacing: 1.5px;
-    margin-left: 4px;
-    vertical-align: middle;
-  }
-  @keyframes spotlightIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
   }
 
   /* ---------- Bottom Area Grid (Inspiration + News + PIP) ---------- */
@@ -713,112 +529,6 @@
     letter-spacing: 1px;
   }
   .news-item .news-source { color: var(--km-red-glow); font-weight: 700; }
-
-  /* ---------- Upcoming Shows ---------- */
-  .shows-grid {
-    display: grid;
-    grid-template-rows: repeat(5, 1fr);
-    gap: 6px;
-    flex: 1;
-    overflow: hidden;
-  }
-  .show-card {
-    display: grid;
-    grid-template-columns: 104px 1fr auto;
-    gap: 14px;
-    align-items: center;
-    background: var(--km-surface-2);
-    border-radius: 6px;
-    overflow: hidden;
-    border-left: 3px solid var(--km-red);
-    position: relative;
-  }
-  .show-logo {
-    width: 104px;
-    height: 100%;
-    min-height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-  }
-  /* Subtle inner glow to lift logo off the panel color */
-  .show-logo::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center, rgba(255,255,255,0.18) 0%, transparent 70%);
-    z-index: 1;
-    pointer-events: none;
-  }
-  .show-logo img {
-    max-width: 86%;
-    max-height: 78%;
-    object-fit: contain;
-    position: relative;
-    z-index: 2;
-    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.55));
-    /* Sharper rendering on the Fire Stick / TV — favicons especially */
-    image-rendering: -webkit-optimize-contrast;
-  }
-  .show-logo .wordmark {
-    position: relative;
-    z-index: 2;
-    color: white;
-    font-weight: 900;
-    font-size: 13px;
-    letter-spacing: 0.5px;
-    text-align: center;
-    line-height: 1.05;
-    padding: 0 6px;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
-    text-transform: uppercase;
-    word-break: break-word;
-  }
-  /* Short, single-token wordmarks get the dramatic treatment */
-  .show-logo .wordmark.short { font-size: 17px; letter-spacing: 1px; }
-  .show-logo .wordmark::after {
-    content: '';
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: rgba(255,255,255,0.85);
-    margin: 4px auto 0;
-    border-radius: 1px;
-  }
-  .show-info { padding: 4px 0; min-width: 0; }
-  .show-name {
-    font-size: 14px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .show-sub {
-    font-size: 10px;
-    color: var(--km-text-dim);
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .show-date-block { text-align: right; padding-right: 12px; }
-  .show-date-range {
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--km-red-glow);
-    letter-spacing: 0.5px;
-  }
-  .show-countdown {
-    font-size: 9px;
-    color: var(--km-text-dim);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-top: 2px;
-  }
 
   /* ---------- Staff Calendar (4 native sections, non-touch) ---------- */
   .staff-stack {
@@ -1142,19 +852,6 @@
 
   ::-webkit-scrollbar { display: none; }
 
-  /* ---------- v3.0: Globe (Koelnmesse global footprint) ---------- */
-  .spotlight-globe {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: #000;
-  }
-  .spotlight-globe canvas { display: block; width: 100% !important; height: 100% !important; }
-  /* Spotlight body already has ::before dark gradient; keep it so overlay text stays readable */
-  .spotlight-body.has-globe::before {
-    background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.75) 100%);
-  }
-
   /* ---------- v3.0: Daily Executive Brief strip ---------- */
   .daily-brief {
     display: flex;
@@ -1190,11 +887,159 @@
   }
   .daily-brief .text .divider { color: var(--km-red-glow); margin: 0 8px; opacity: 0.7; font-weight: 800; }
 
+  /* ---------- v5.0 Office Overview: 2026 final vs 2027 booked ---------- */
+  .ov { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .ov-year {
+    background: var(--km-surface-2);
+    border: 1px solid var(--km-line);
+    border-radius: 6px;
+    padding: 9px 12px 10px;
+  }
+  .ov-year-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .ov-year-label {
+    font-size: 11px; font-weight: 800; letter-spacing: 1.6px;
+    text-transform: uppercase; color: var(--km-text-dim);
+  }
+  .ov-delta { font-size: 11px; font-weight: 700; color: var(--km-green); font-variant-numeric: tabular-nums; }
+  .ov-pct {
+    font-size: 34px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; color: var(--km-text);
+  }
+  .ov-pct.y27 { color: var(--km-red-glow); }
+  .ov-meter {
+    position: relative; height: 8px; margin: 6px 0 6px;
+    background: var(--km-surface-3); border-radius: 4px; overflow: hidden; display: flex;
+  }
+  .ov-meter-fill { display: block; height: 100%; width: 0; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+  .ov-meter-fill.y26 { background: #C9CBD1; }
+  .ov-meter-fill.y27 { background: var(--km-red); }
+  .ov-meter-fill.pipe {
+    background: rgba(125,207,62,0.32);
+  }
+  .ov-sub { font-size: 12px; color: var(--km-text-dim); font-variant-numeric: tabular-nums; line-height: 1.35; }
+  .ov-sub strong { color: var(--km-text); font-weight: 700; }
+  .ov-pipe-note { margin-top: 2px; }
+  .ov-lines { display: flex; flex-direction: column; gap: 0; margin: 0; }
+  .ov-lines > div {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    padding: 6px 2px; border-bottom: 1px solid var(--km-line);
+  }
+  .ov-lines > div:last-child { border-bottom: 0; }
+  .ov-lines dt { font-size: 12px; color: var(--km-text-dim); }
+  .ov-lines dd { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ---------- v5.0 2026 Results → 2027 track (by show) ---------- */
+  .track { padding-bottom: 12px; }
+  .track-header { gap: 12px; }
+  .track-tabs { display: flex; align-items: center; gap: 6px; }
+  .track-tab {
+    font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 4px; color: var(--km-text-dim);
+    border: 1px solid var(--km-line);
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  }
+  .track-tab.active { background: #742a87; border-color: #742a87; color: #fff; }
+  .track-page {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--km-text-dim);
+    font-variant-numeric: tabular-nums; min-width: 34px; text-align: right;
+  }
+  .track-summary {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px;
+  }
+  .track-sum-cell {
+    display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto;
+    column-gap: 8px; align-items: center;
+    background: var(--km-surface-2); border: 1px solid var(--km-line); border-radius: 6px;
+    padding: 7px 12px;
+  }
+  .track-key { width: 12px; height: 12px; border-radius: 3px; grid-row: 1; }
+  .track-key.y26 { background: #C9CBD1; }
+  .track-key.y27 { background: var(--km-red); }
+  .track-sum-label {
+    font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--km-text-dim);
+  }
+  .track-sum-pct { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+  .track-sum-pct.y27 { color: var(--km-red-glow); }
+  .track-sum-text {
+    grid-column: 1 / -1; font-size: 12px; color: var(--km-text-dim); font-variant-numeric: tabular-nums;
+    margin-top: 3px;
+  }
+  /* Column ruler: the bar column's right edge is 100% of goal */
+  .track-scale {
+    display: grid; grid-template-columns: var(--track-name-col) 1fr var(--track-val-col);
+    font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase;
+    color: var(--km-text-dim); padding: 0 4px; margin-bottom: 2px;
+  }
+  .track-scale span:last-child { grid-column: 2; text-align: right; }
+  .track { --track-name-col: 46.5%; --track-val-col: 58px; }
+  .track-list.roomy { justify-content: space-evenly; }
+  .track-list.roomy .track-row { padding: 12px 4px; row-gap: 7px; }
+  .track-list.roomy .track-name b { font-size: 19px; }
+  .track-list.roomy .track-name small { font-size: 12px; margin-top: 4px; }
+  .track-list.roomy .track-bar { height: 11px; }
+  .track-list.roomy .track-bar.y27 { height: 14px; }
+  .track-list.roomy .track-val { font-size: 18px; }
+  .track-list {
+    list-style: none; flex: 1 1 auto; min-height: 0; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-start;
+  }
+  .track-row {
+    display: grid; grid-template-columns: var(--track-name-col) 1fr var(--track-val-col);
+    grid-template-rows: auto auto; column-gap: 10px; row-gap: 4px; align-items: center;
+    padding: 7px 4px; border-bottom: 1px solid var(--km-line);
+    opacity: 0; transform: translateY(6px);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .track-row:last-child { border-bottom: 0; }
+  .track-list.in .track-row { opacity: 1; transform: none; }
+  .track-name { grid-row: 1 / 3; min-width: 0; }
+  .track-name b {
+    display: block; font-size: 16px; font-weight: 800; line-height: 1.15;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .track-name small {
+    display: block; font-size: 11.5px; color: var(--km-text-dim); margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;
+  }
+  .track-bar {
+    position: relative; height: 9px; background: var(--km-surface-3); border-radius: 5px;
+  }
+  /* Goal marker: a tick at 100% that stands proud of the bar */
+  .track-bar::after {
+    content: ''; position: absolute; right: 0; top: -3px; bottom: -3px; width: 2px;
+    background: rgba(244,244,240,0.55); border-radius: 1px;
+  }
+  .track-bar.y27 { height: 11px; }
+  .track-bar i {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 5px;
+    transition: width 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .track-bar.y26 i { background: #C9CBD1; }
+  .track-bar.y27 i { background: var(--km-red); }
+  .track-bar.over i { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .track-bar.y26.over i { background: #E8E9EC; }
+  .track-bar.y27.over i { background: var(--km-red-glow); }
+  .track-note {
+    font-size: 11.5px; color: var(--km-text-dim); font-style: italic; line-height: 9px;
+  }
+  .track-val {
+    font-size: 15px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; line-height: 1;
+  }
+  .track-val.y27 { color: var(--km-red-glow); }
+  .track-val.ahead { color: var(--km-green); }
+  .track-val.behind { color: var(--km-gold); }
+  .track-val.muted { color: var(--km-text-dim); font-weight: 600; font-size: 12px; }
+  .track-foot {
+    font-size: 11px; color: var(--km-text-dim); margin-top: 6px; padding-top: 6px;
+    border-top: 1px solid var(--km-line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track-row, .track-bar i, .ov-meter-fill { transition: none; }
+  }
+
 </style>
 </head>
 <body>
-  <!-- globe.gl for v3.0 global-footprint spotlight (lazy: only inits if container exists) -->
-  <script src="https://unpkg.com/globe.gl@2.35.1/dist/globe.gl.min.js"></script>
   <div class="dashboard">
 
     <!-- HEADER -->
@@ -1269,60 +1114,32 @@
           </div>
         </div>
 
-        <!-- v4.0: SALES REPORT OFFICE OVERVIEW — replaces former FX Markets panel.
-             Data lives in dashboard-data.json salesReport{} and is attributable to
-             REPORT v11 (Q4 2026) — the source dashboard the Managing Director maintains. -->
+        <!-- v5.0: OFFICE OVERVIEW — 2026 final vs 2027 to date.
+             Data: sales-data.json (office{}), refreshed from each KM Sales Report.
+             The daily and monthly syncs never write that file. -->
         <div class="panel-header" style="margin-top: 18px;">
           <div class="panel-title">Office Overview</div>
-          <div class="panel-icon">📊</div>
+          <div class="panel-meta" id="ov-asof">—</div>
         </div>
-        <div class="sales-report">
-          <div class="sr-hero">
-            <div class="sr-hero-label">% TO GOAL</div>
-            <div class="sr-hero-value" id="sr-pct-to-goal">—</div>
-            <div class="sr-hero-sub" id="sr-pct-delta">—</div>
+        <div class="ov" id="ov">
+          <div class="ov-year">
+            <div class="ov-year-head"><span class="ov-year-label">2026 final</span><span class="ov-delta" id="ov-26-delta"></span></div>
+            <div class="ov-pct" id="ov-26-pct">—</div>
+            <div class="ov-meter"><span class="ov-meter-fill y26" id="ov-26-bar"></span></div>
+            <div class="ov-sub" id="ov-26-sub">—</div>
           </div>
-          <div class="sr-grid">
-            <div class="sr-cell">
-              <div class="sr-cell-label">2026 SQM GOAL</div>
-              <div class="sr-cell-value" id="sr-goal">—</div>
-            </div>
-            <div class="sr-cell">
-              <div class="sr-cell-label">SQM SOLD</div>
-              <div class="sr-cell-value" id="sr-sold">—</div>
-            </div>
-            <div class="sr-cell sr-cell-gap">
-              <div class="sr-cell-label">GAP TO GOAL</div>
-              <div class="sr-cell-value" id="sr-gap">—</div>
-            </div>
+          <div class="ov-year">
+            <div class="ov-year-head"><span class="ov-year-label">2027 booked</span></div>
+            <div class="ov-pct y27" id="ov-27-pct">—</div>
+            <div class="ov-meter"><span class="ov-meter-fill y27" id="ov-27-bar"></span><span class="ov-meter-fill pipe" id="ov-27-pipe"></span></div>
+            <div class="ov-sub" id="ov-27-sub">—</div>
+            <div class="ov-sub ov-pipe-note" id="ov-27-pipe-note"></div>
           </div>
-          <div class="sr-total">
-            <div class="sr-total-label">ALL 2026 INCL. HANDICRAFT</div>
-            <div class="sr-total-value"><span id="sr-total">—</span> <span class="sr-total-unit">sqm</span></div>
-            <div class="sr-total-sub" id="sr-total-sub">—</div>
-          </div>
-          <div class="sr-attribution">
-            <span class="sr-badge" id="sr-badge">REPORT v11 · Q4 2026</span>
-          </div>
-        </div>
-
-        <!-- Featured Show Spotlight — rotates through upcoming Koelnmesse shows -->
-        <div class="spotlight" id="spotlight">
-          <div class="spotlight-header">
-            <span><span class="pulse">●</span>Featured Show</span>
-            <span style="color: var(--km-text-dim); font-size: 9px; letter-spacing: 1.5px;" id="spotlight-cycle">1 OF 5</span>
-          </div>
-          <div class="spotlight-body has-globe" id="spotlight-body">
-            <!-- v3.0: 3D globe backdrop showing Koelnmesse global footprint -->
-            <div class="spotlight-globe" id="spotlight-globe"></div>
-            <img class="spotlight-logo" id="spotlight-logo" alt="" />
-            <div class="spotlight-name" id="spotlight-name">Loading…</div>
-            <div class="spotlight-sub" id="spotlight-sub">—</div>
-            <div class="spotlight-date" id="spotlight-date">—</div>
-            <div class="spotlight-countdown" id="spotlight-countdown">
-              <span id="spotlight-days">—</span><span class="unit">DAYS OUT</span>
-            </div>
-          </div>
+          <dl class="ov-lines">
+            <div><dt>Handicraft 2026</dt><dd id="ov-hc-26">—</dd></div>
+            <div><dt>All 2026 incl. Handicraft</dt><dd id="ov-all-26">—</dd></div>
+            <div><dt>Handicraft 2027 booked</dt><dd id="ov-hc-27">—</dd></div>
+          </dl>
         </div>
       </section>
 
@@ -1340,13 +1157,25 @@
         </ul>
       </section>
 
-      <!-- COL 3: Upcoming Shows (spans both rows) -->
-      <section class="panel" style="grid-row: span 2;">
-        <div class="panel-header">
-          <div class="panel-title">Upcoming Koelnmesse Shows</div>
-          <div class="panel-icon">🗓️</div>
+      <!-- COL 3 (v5.0): 2026 RESULTS → 2027, by show. Rotates Handicraft, then
+           the shows outside the US in pages. Upcoming shows now live only in the
+           Koelnmesse Worldwide wall (bottom right). Data: sales-data.json. -->
+      <section class="panel track" style="grid-row: span 2;" aria-live="polite">
+        <div class="panel-header track-header">
+          <div class="panel-title">2026 Results &rarr; 2027</div>
+          <div class="track-tabs" role="tablist">
+            <span class="track-tab" id="tab-handicraft" role="tab">Handicraft</span>
+            <span class="track-tab" id="tab-international" role="tab">Outside the US</span>
+            <span class="track-page" id="track-page"></span>
+          </div>
         </div>
-        <div class="shows-grid" id="shows-grid"></div>
+        <div class="track-summary">
+          <div class="track-sum-cell"><span class="track-key y26"></span><span class="track-sum-label">2026 final</span><span class="track-sum-pct" id="track-sum-26">—</span><span class="track-sum-text" id="track-sum-26-text"></span></div>
+          <div class="track-sum-cell"><span class="track-key y27"></span><span class="track-sum-label">2027 booked</span><span class="track-sum-pct y27" id="track-sum-27">—</span><span class="track-sum-text" id="track-sum-27-text"></span></div>
+        </div>
+        <div class="track-scale" aria-hidden="true"><span></span><span>Goal</span></div>
+        <ol class="track-list" id="track-list"></ol>
+        <div class="track-foot" id="track-foot">—</div>
       </section>
 
       <!-- COL 4: Team Calendar (spans both rows, 3 tabs stacked) -->
@@ -1505,7 +1334,7 @@
   </div>
 
   <!-- VERSION BADGE — bottom-left, shows current app version + last data sync -->
-  <div class="version-badge" id="version-badge">v4.0<span class="stamp" id="version-stamp">· data —</span></div>
+  <div class="version-badge" id="version-badge">v5.0<span class="stamp" id="version-stamp">· data —</span></div>
 
   <!-- HEARTBEAT: imperceptible motion pixel to defeat TV sleep timers -->
   <div class="heartbeat" id="heartbeat"></div>
@@ -1525,6 +1354,12 @@ const CONFIG = {
 
   /* Daily FX refresh anchored to 8:00 AM Chicago time. */
   dailyFxHourChicago: 8,
+
+  /* v5.0: 2026 results track + Office Overview read this file. The daily and
+     monthly syncs rewrite dashboard-data.json only, so sales data lives apart. */
+  salesDataUrl: 'sales-data.json',
+  trackPageSize: 9,
+  trackDwellMs: { handicraft: 16000, international: 11000 },
 
   /* v4.1: Featured Show rotates the Chicago office's priority shows (next
      edition of each, in date order) instead of repeating the date-sorted
@@ -1862,9 +1697,7 @@ async function loadDynamicData() {
     // next reload — fall back to the last good copy kept in localStorage.
     const shows = lastGood('upcomingShows', Array.isArray(data.upcomingShows) && data.upcomingShows.length >= 20 ? data.upcomingShows : null);
     if (shows) CONFIG.upcomingShows = shows;
-    // v4.0: Sales Report office overview data
-    const sales = lastGood('salesReport', data.salesReport && typeof data.salesReport === 'object' ? data.salesReport : null);
-    if (sales) CONFIG.salesReport = sales;
+    // v5.0: sales figures moved to sales-data.json (see loadSalesData)
     if (data.kmNews)       CONFIG.kmNews       = data.kmNews;
     if (Array.isArray(data.featuredShows) && data.featuredShows.length) CONFIG.featuredShows = data.featuredShows;
 
@@ -2167,55 +2000,153 @@ function fmtRange(start, end) {
 function daysUntil(d) {
   return Math.ceil((new Date(d + 'T12:00:00') - new Date()) / 86400000);
 }
-/* v4.0: Sales Report Office Overview
-   Reads CONFIG.salesReport populated from dashboard-data.json by the
-   daily/monthly sync. All numbers formatted with en-US comma thousands.
-   Attribution badge updates when report version/quarter change. */
 function fmtNum(n) {
   if (n === null || n === undefined || isNaN(n)) return '—';
-  return Number(n).toLocaleString('en-US');
+  return Math.round(Number(n)).toLocaleString('en-US');
 }
+function fmtPct(p) { return (p === null || p === undefined || isNaN(p)) ? '—' : p.toFixed(1) + '%'; }
+function fmtPctRow(p) { return Math.round(p) + '%'; }
+
+/* v5.0: sales-data.json loader. Kept apart from dashboard-data.json, which the
+   daily sync rewrites whole. Falls back to the last good copy on the TV. */
+async function loadSalesData() {
+  let data = null;
+  try {
+    const res = await fetch(CONFIG.salesDataUrl + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('fetch ' + res.status);
+    const j = await res.json();
+    if (j && j.office && j.international && Array.isArray(j.international.shows)) data = j;
+  } catch (e) { console.warn('sales-data.json fetch failed', e); }
+  const good = lastGood('salesData', data);
+  if (good) CONFIG.salesData = good;
+}
+
+/* Office Overview: 2026 final vs 2027 booked */
 function renderSalesReport() {
-  const r = CONFIG.salesReport;
-  if (!r) return;
+  const d = CONFIG.salesData;
+  if (!d || !d.office) return;
+  const o = d.office;
+  const set = (id, v, html) => { const el = document.getElementById(id); if (el) el[html ? 'innerHTML' : 'textContent'] = v; };
+  const w = (id, p) => { const el = document.getElementById(id); if (el) el.style.width = Math.max(0, Math.min(100, p)) + '%'; };
+
+  const y26 = o.y2026 || {}, y27 = o.y2027 || {};
+  set('ov-26-pct', fmtPct(y26.pct));
+  set('ov-26-sub', `<strong>${fmtNum(y26.sold)}</strong> of ${fmtNum(y26.goal)} sqm goal`, true);
+  if (typeof y26.pctPrevious === 'number') {
+    const dlt = y26.pct - y26.pctPrevious;
+    set('ov-26-delta', `${dlt >= 0 ? '+' : '−'}${Math.abs(dlt).toFixed(1)} pts vs ${y26.previousVersion || 'last report'}`);
+  }
+  set('ov-27-pct', fmtPct(y27.pct));
+  set('ov-27-sub', `<strong>${fmtNum(y27.sold)}</strong> of ${fmtNum(y27.goal)} sqm goal`, true);
+  if (y27.openPipeline) {
+    const ifWon = (y27.sold + y27.openPipeline) / y27.goal * 100;
+    set('ov-27-pipe-note', `Open pipeline +${fmtNum(y27.openPipeline)} sqm → ${fmtPct(ifWon)} if won`);
+    w('ov-27-pipe', y27.openPipeline / y27.goal * 100);
+  }
+  requestAnimationFrame(() => { w('ov-26-bar', y26.pct); w('ov-27-bar', y27.pct); });
+
+  const hc26 = o.handicraft2026, all26 = o.all2026, hc27 = o.handicraft2027;
+  if (hc26) set('ov-hc-26', `${fmtPct(hc26.pct)} · ${fmtNum(hc26.sold)} sqm`);
+  if (all26) set('ov-all-26', `${fmtNum(all26.sold)} sqm · ${fmtPct(all26.pct)}`);
+  if (hc27) set('ov-hc-27', `${fmtPct(hc27.pct)} of ${fmtNum(hc27.goal)} sq ft`);
+  if (d.report) {
+    const dt = d.report.date ? new Date(d.report.date + 'T12:00:00') : null;
+    set('ov-asof', `${d.report.version || ''}${dt ? ' · ' + dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''}`);
+  }
+}
+
+/* v5.0: 2026 Results → 2027 track. One page of Handicraft, then the shows
+   outside the US in pages of CONFIG.trackPageSize, largest goal first. */
+let trackPages = [], trackIndex = 0, trackTimer = null;
+function buildTrackPages() {
+  const d = CONFIG.salesData;
+  if (!d) return [];
+  const pages = [];
+  if (d.handicraft && d.handicraft.shows) pages.push({ kind: 'handicraft', shows: d.handicraft.shows, n: 1, of: 1 });
+  const intl = (d.international && d.international.shows) || [];
+  const size = CONFIG.trackPageSize || 10;
+  const count = Math.ceil(intl.length / size);
+  for (let i = 0; i < count; i++) pages.push({ kind: 'international', shows: intl.slice(i * size, (i + 1) * size), n: i + 1, of: count, from: i * size + 1, to: Math.min(intl.length, (i + 1) * size), total: intl.length });
+  return pages;
+}
+function trackCell(y, note, cls, unitLabel) {
+  // returns [barHtml, valueHtml]
+  if (!y) return [`<span class="track-note">${note || '—'}</span>`, `<span class="track-val muted">—</span>`];
+  if (y.goal === null || y.goal === undefined) {
+    const txt = note || (y.sold ? `${fmtNum(y.sold)} ${unitLabel} · no goal` : 'No goal set');
+    return [`<span class="track-note">${txt}</span>`, `<span class="track-val muted">—</span>`];
+  }
+  if (cls === 'y26' && (y.sold === null || y.sold === 0)) {
+    return [`<div class="track-bar y26"><i data-w="0"></i></div>`, `<span class="track-val muted">no sales</span>`];
+  }
+  const pct = y.goal ? (y.sold || 0) / y.goal * 100 : 0;
+  const over = pct >= 100;
+  const tone = cls === 'y26' ? (pct >= 100 ? ' ahead' : pct < 80 ? ' behind' : '') : ' y27';
+  return [`<div class="track-bar ${cls}${over ? ' over' : ''}" title="${fmtNum(y.sold)} of ${fmtNum(y.goal)} ${unitLabel}"><i data-w="${Math.min(100, pct).toFixed(1)}"></i></div>`,
+          `<span class="track-val${tone}">${fmtPctRow(pct)}</span>`];
+}
+function renderTrackPage() {
+  const list = document.getElementById('track-list');
+  const d = CONFIG.salesData;
+  if (!list || !d || !trackPages.length) return;
+  const page = trackPages[trackIndex % trackPages.length];
+  const sec = d[page.kind] || {};
+  const sum = sec.summary || {};
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
 
-  // Hero: % to Goal with delta vs prior version
-  if (typeof r.pctToGoal === 'number') {
-    set('sr-pct-to-goal', r.pctToGoal.toFixed(1) + '%');
-  }
-  if (typeof r.pctToGoalPrevious === 'number') {
-    const delta = r.pctToGoal - r.pctToGoalPrevious;
-    const arrow = delta >= 0 ? '▲' : '▼';
-    const sign = delta >= 0 ? '+' : '';
-    const prevVer = r.previousVersion || 'v10';
-    set('sr-pct-delta', `${arrow} ${sign}${delta.toFixed(1)} pts vs ${prevVer}`);
-    const sub = document.getElementById('sr-pct-delta');
-    if (sub) sub.style.color = delta >= 0 ? 'var(--km-green)' : 'var(--km-red-glow)';
-  }
+  document.getElementById('tab-handicraft').classList.toggle('active', page.kind === 'handicraft');
+  document.getElementById('tab-international').classList.toggle('active', page.kind === 'international');
+  set('track-page', page.kind === 'international' ? `${page.n}/${page.of}` : '');
+  set('track-sum-26', sum.y2026 ? fmtPct(sum.y2026.pct) : '—');
+  set('track-sum-26-text', sum.y2026 ? sum.y2026.text : '');
+  set('track-sum-27', sum.y2027 ? fmtPct(sum.y2027.pct) : '—');
+  set('track-sum-27-text', sum.y2027 ? sum.y2027.text : '');
 
-  // Row 2: Goal / Sold / Gap
-  set('sr-goal', fmtNum(r.goalSqm));
-  set('sr-sold', fmtNum(r.soldSqm));
-  const gapEl = document.getElementById('sr-gap');
-  if (gapEl && typeof r.gapSqm === 'number') {
-    const neg = r.gapSqm < 0;
-    gapEl.textContent = (neg ? '' : '+') + fmtNum(r.gapSqm);
-    gapEl.classList.toggle('neg', neg);
-    gapEl.classList.toggle('pos', !neg);
-  }
+  const rows = page.shows.map(s => {
+    const unit = s.unit || 'sqm';
+    const g27 = s.y2027 && s.y2027.goal, g26 = s.y2026 && s.y2026.goal;
+    const goalTxt = g27 ? `goal ${fmtNum(g27)} ${unit}` : (g26 ? `2026 goal ${fmtNum(g26)} ${unit}` : '');
+    const meta = [s.loc, s.year === 2027 ? s.date : null, goalTxt].filter(Boolean).join(' · ');
+    const [b26, v26] = trackCell(s.y2026, s.note2026, 'y26', unit);
+    const [b27, v27] = trackCell(s.y2027, s.note2027, 'y27', unit);
+    return `<li class="track-row"><div class="track-name"><b>${s.name}</b><small>${meta}</small></div>${b26}${v26}${b27}${v27}</li>`;
+  }).join('');
 
-  // Row 3: All 2026 total
-  set('sr-total', fmtNum(r.allShowsSqm));
-  const subBits = [];
-  if (r.allShowCount) subBits.push(`${r.allShowCount} shows`);
-  if (r.companyRecords) subBits.push(`~${fmtNum(r.companyRecords)} company records`);
-  set('sr-total-sub', subBits.join(' · '));
+  list.classList.remove('in');
+  list.classList.toggle('roomy', page.shows.length <= 6);
+  list.innerHTML = rows;
+  // One authored moment: rows settle in, then each bar draws out to its value
+  setTimeout(() => {
+    list.classList.add('in');
+    list.querySelectorAll('.track-row').forEach((row, i) => {
+      row.style.transitionDelay = (i * 40) + 'ms';
+      row.querySelectorAll('.track-bar i').forEach(bar => {
+        bar.style.transitionDelay = (180 + i * 40) + 'ms';
+        bar.style.width = bar.dataset.w + '%';
+      });
+    });
+  }, 60);
 
-  // Attribution badge: REPORT v11 · Q4 2026
-  const v = r.version || 'v11';
-  const q = r.quarter || '';
-  set('sr-badge', `REPORT ${v}${q ? ' · ' + q : ''}`);
+  const r = d.report || {};
+  const src = r.date ? new Date(r.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+  const foot = page.kind === 'handicraft'
+    ? `US shows in booth sq ft, h+h cologne in sqm · ${r.name || 'Sales Report'} ${r.version || ''}, ${src}`
+    : `Shows ${page.from}–${page.to} of ${page.total}, largest goal first · ${r.name || 'Sales Report'} ${r.version || ''}, ${src}`;
+  set('track-foot', foot);
+}
+function startTrack() {
+  trackPages = buildTrackPages();
+  if (!trackPages.length) return;
+  if (trackIndex >= trackPages.length) trackIndex = 0;
+  clearTimeout(trackTimer);
+  const tick = () => {
+    renderTrackPage();
+    const page = trackPages[trackIndex % trackPages.length];
+    const dwell = (CONFIG.trackDwellMs || {})[page.kind] || 12000;
+    trackIndex = (trackIndex + 1) % trackPages.length;
+    trackTimer = setTimeout(tick, dwell);
+  };
+  tick();
 }
 
 /* v4.0: "We're there now" live-show ribbon
@@ -2307,55 +2238,6 @@ function renderShowWall() {
   showWallIndex++;
 }
 
-function renderShows() {
-  const grid = document.getElementById('shows-grid');
-  grid.innerHTML = '';
-  const now = new Date();
-  const upcoming = CONFIG.upcomingShows
-    .filter(s => new Date(s.end) >= now)
-    .sort((a,b) => new Date(a.start) - new Date(b.start))
-    .slice(0, 5);
-
-  upcoming.forEach(s => {
-    const days = daysUntil(s.start);
-    const yr = new Date(s.start).getFullYear();
-    const card = document.createElement('div');
-    card.className = 'show-card';
-    card.style.borderLeftColor = s.color;
-
-    // 3-tier logo strategy for 75" TV legibility:
-    //   1. s.logoUrl  — high-res brand logo (best — sharp on TV)
-    //   2. favicon@256 — Google's s2 favicons, 2x resolution vs prior
-    //   3. wordmark   — stylized text fallback
-    const primaryLogo = s.logoUrl
-      || (s.domain ? `https://www.google.com/s2/favicons?domain=${s.domain}&sz=256` : '');
-    const bg = `background: linear-gradient(135deg, ${s.color} 0%, ${s.color}AA 100%);`;
-    const wordmarkClass = s.name.length <= 6 ? 'wordmark short' : 'wordmark';
-    const wordmark = `<div class="${wordmarkClass}">${s.name}</div>`;
-    const logoHtml = primaryLogo
-      ? `<img src="${primaryLogo}" alt="${s.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-         <div class="${wordmarkClass}" style="display:none;">${s.name}</div>`
-      : wordmark;
-
-    card.innerHTML = `
-      <div class="show-logo" style="${bg}">${logoHtml}</div>
-      <div class="show-info">
-        <div class="show-name">${s.name} <span style="color:${s.color}; font-size:11px;">${yr}</span></div>
-        <div class="show-sub">${s.sub} · ${s.loc}</div>
-      </div>
-      <div class="show-date-block">
-        <div class="show-date-range" style="color:${s.color}">${fmtRange(s.start, s.end)}</div>
-        <div class="show-countdown">${days > 0 ? `In ${days} days` : 'In progress'}</div>
-      </div>`;
-    grid.appendChild(card);
-  });
-}
-
-/* ===========================================================
-   STAFF CALENDAR — computed locally from CONFIG.employees/holidays
-   Three sections (Birthdays, Anniversaries, Office Closures)
-   render side-by-side for non-touch TV display.
-   =========================================================== */
 function ordinal(n) {
   const s = ["th","st","nd","rd"], v = n % 100;
   return n + (s[(v-20)%10] || s[v] || s[0]);
@@ -2614,70 +2496,6 @@ function locOf(locStr) {
   return LOC_COORDS[locStr] || null;
 }
 
-let globeInstance = null;
-function initGlobe() {
-  if (globeInstance) return globeInstance;
-  const el = document.getElementById('spotlight-globe');
-  if (!el || typeof Globe !== 'function') return null;
-
-  // Build points: HQ + office (always red) + all upcoming show locations (gold)
-  const now = new Date();
-  const showLocs = (CONFIG.upcomingShows || [])
-    .filter(s => new Date(s.end) >= now)
-    .map(s => locOf(s.loc))
-    .filter(Boolean);
-  const officeLocs = [ LOC_COORDS["Cologne, DE"], LOC_COORDS["Chicago, IL"] ];
-  const uniq = [...officeLocs, ...showLocs].reduce((acc, p) => {
-    const k = `${p.lat},${p.lng}`;
-    if (!acc._seen.has(k)) { acc._seen.add(k); acc.list.push(p); }
-    return acc;
-  }, { _seen: new Set(), list: [] }).list;
-
-  const colorFor = (t) => t === 'hq' ? '#E2001A' : t === 'office' ? '#FF2335' : '#F2C744';
-  const sizeFor  = (t) => t === 'hq' ? 0.9 : t === 'office' ? 0.7 : 0.45;
-
-  try {
-    globeInstance = Globe()(el)
-      .backgroundColor('#000000')
-      .globeImageUrl('https://unpkg.com/three-globe@2.31.0/example/img/earth-dark.jpg')
-      .showAtmosphere(false)             // Fire Stick GPU is weak — skip atmosphere
-      .pointsData(uniq)
-      .pointLat('lat').pointLng('lng')
-      .pointColor(d => colorFor(d.type))
-      .pointAltitude(d => sizeFor(d.type) * 0.05)
-      .pointRadius(d => sizeFor(d.type))
-      .pointResolution(6)                // low poly — keep it cheap
-      .pointsMerge(true);
-
-    // Slow continuous rotation until renderSpotlight overrides POV to focus on featured show
-    const controls = globeInstance.controls();
-    if (controls) {
-      controls.autoRotate = true;
-      controls.autoRotateSpeed = 0.4;
-      controls.enableZoom = false;
-    }
-  } catch (e) {
-    console.warn('Globe init failed — hiding container', e);
-    el.style.display = 'none';
-    return null;
-  }
-  return globeInstance;
-}
-
-function focusGlobeOn(loc) {
-  if (!globeInstance || !loc) return;
-  try {
-    // Turn off auto-rotate briefly, pan to the featured location, restart rotate after
-    const controls = globeInstance.controls();
-    if (controls) controls.autoRotate = false;
-    globeInstance.pointOfView({ lat: loc.lat, lng: loc.lng, altitude: 2.2 }, 2500);
-    setTimeout(() => { if (controls) controls.autoRotate = true; }, 3000);
-  } catch (e) { /* silent — globe might not be initialized */ }
-}
-
-/* -----------------------------------------------------------
-   v3.0 DAILY EXECUTIVE BRIEF renderer
-   ----------------------------------------------------------- */
 function renderDailyBrief() {
   const el = document.getElementById('daily-brief-text');
   if (!el) return;
@@ -2723,76 +2541,6 @@ function updateFreshnessStamps() {
   });
 }
 
-let spotlightIndex = 0;
-function renderSpotlight() {
-  const now = new Date();
-  const future = CONFIG.upcomingShows
-    .filter(s => new Date(s.end) >= now)
-    .sort((a, b) => new Date(a.start) - new Date(b.start));
-  // Next edition of each priority show; if none match, fall back to the next 5 shows
-  const wanted = new Set((CONFIG.featuredShows || []).map(n => n.trim().toLowerCase()));
-  const seen = new Set();
-  const priority = future.filter(s => {
-    const k = (s.name || '').trim().toLowerCase();
-    if (!wanted.has(k) || seen.has(k)) return false;
-    seen.add(k);
-    return true;
-  });
-  const upcoming = priority.length ? priority : future.slice(0, 5);
-
-  if (!upcoming.length) return;
-
-  const s = upcoming[spotlightIndex % upcoming.length];
-  const days = Math.max(0, Math.ceil((new Date(s.start) - now) / 86400000));
-  const inProgress = new Date(s.start) <= now && new Date(s.end) >= now;
-
-  // Update brand color accents
-  const body = document.getElementById('spotlight-body');
-  const spotlight = document.getElementById('spotlight');
-  if (body && s.color) {
-    body.style.background = `linear-gradient(135deg, ${s.color} 0%, ${s.color}CC 100%)`;
-  }
-  if (spotlight) spotlight.style.borderLeftColor = s.color || 'var(--km-red)';
-
-  // Logo — prefer real logoUrl, fall back to favicon@256, then hide
-  const logo = document.getElementById('spotlight-logo');
-  const primaryLogo = s.logoUrl
-    || (s.domain ? `https://www.google.com/s2/favicons?domain=${s.domain}&sz=256` : '');
-  if (logo && primaryLogo) {
-    logo.src = primaryLogo;
-    logo.style.display = '';
-    logo.onerror = () => { logo.style.display = 'none'; };
-  } else if (logo) {
-    logo.style.display = 'none';
-  }
-
-  // Text fields
-  const set = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = val;
-  };
-  set('spotlight-name', s.name);
-  set('spotlight-sub', `${s.sub} · ${s.loc}`);
-  set('spotlight-date', fmtRange(s.start, s.end) + ' · ' + new Date(s.start).getFullYear());
-  set('spotlight-days', inProgress ? 'LIVE' : days);
-  const cycle = document.getElementById('spotlight-cycle');
-  if (cycle) cycle.textContent = `${(spotlightIndex % upcoming.length) + 1} OF ${upcoming.length}`;
-
-  // If show is in progress, swap the "DAYS OUT" unit text
-  const unit = document.querySelector('#spotlight-countdown .unit');
-  if (unit) unit.textContent = inProgress ? 'IN PROGRESS' : 'DAYS OUT';
-
-  // v3.0: point the globe at this show's location
-  focusGlobeOn(locOf(s.loc));
-
-  spotlightIndex++;
-}
-
-/* ===========================================================
-   QUOTE OF THE DAY + WORT DES TAGES
-   Deterministic by day-of-year so quote/word stays stable
-   for the full day, rotates at midnight.
-   =========================================================== */
 function dayOfYearChicago() {
   const now = new Date();
   // Anchor rotation to Chicago midnight, not server/browser midnight
@@ -2960,9 +2708,6 @@ async function init() {
   updateWeather();
   updateFx();
   // updateNews() runs after loadDynamicData() below — calling it here raced the JSON render
-  renderShows();
-  initGlobe();          // v3.0: init globe backdrop before first spotlight cycle
-  renderSpotlight();
   scheduleDailyFx();
   updateQuote();
   updateGermanWord();
@@ -2976,10 +2721,10 @@ async function init() {
   renderTicker();        // ticker uses news headlines — render AFTER JSON loads
   renderDailyBrief();    // v3.0: executive brief strip
   updateFreshnessStamps(); // v3.0: "updated Xm ago" on panel headers
-  renderShows();           // v3.1: re-render show column with JSON-supplied list
-  renderSpotlight();       // v4.1: first spotlight was drawn from the hardcoded list
-  renderShowWall();        // v3.1: re-render show-wall with JSON-supplied list
-  renderSalesReport();     // v4.0: office-overview KPIs
+  renderShowWall();        // v3.1: re-render show-wall with JSON-supplied list (the one upcoming-shows view)
+  await loadSalesData();   // v5.0: sales-data.json
+  renderSalesReport();     // v5.0: office overview, 2026 final vs 2027 booked
+  startTrack();            // v5.0: 2026 results → 2027 track, by show
   renderLiveShowRibbon();  // v4.0: "We're there now" ribbon
 
   // Re-fetch dynamic data every 30 minutes so manual updates to the JSON
@@ -2992,9 +2737,10 @@ async function init() {
     renderTicker();
     renderDailyBrief();
     updateFreshnessStamps();
-    renderShows();           // v3.1
     renderShowWall();        // v3.1
-    renderSalesReport();     // v4.0
+    await loadSalesData();   // v5.0
+    renderSalesReport();     // v5.0
+    startTrack();            // v5.0: picks up a new sales-data.json, keeps its place
     renderLiveShowRibbon();  // v4.0
   }, 30 * 60 * 1000);
 
@@ -3004,8 +2750,6 @@ async function init() {
   // Update the "Xm ago" freshness display every minute (independent of data refetch)
   setInterval(updateFreshnessStamps, 60 * 1000);
 
-  // Featured Show rotates every 45 seconds
-  setInterval(renderSpotlight, 45 * 1000);
 
   // v3.1: Show Wall renders immediately + rotates every 12 seconds
   renderShowWall();
@@ -3015,7 +2759,6 @@ async function init() {
   setInterval(updateWeather,       CONFIG.refreshIntervals.weather);
   // News refresh rides the 30-min dynamic-data interval above (same cadence as refreshIntervals.news)
   setInterval(updateFx,            CONFIG.refreshIntervals.fx);
-  setInterval(renderShows,         CONFIG.refreshIntervals.shows);
   setInterval(updateStaffCalendar, 60 * 60 * 1000);   // hourly
   setInterval(updateQuote,         15 * 60 * 1000);   // re-check (rotates at midnight)
   setInterval(updateGermanWord,    15 * 60 * 1000);

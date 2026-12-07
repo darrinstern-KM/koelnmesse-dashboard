@@ -1,0 +1,828 @@
+{
+  "_readme": "Read by dashboard.html (2026 results track + Office Overview). Neither the daily sync nor the monthly show sync touches this file. Refresh it from each new KM Sales Report.",
+  "report": {
+    "name": "KM Sales Report",
+    "version": "v11 rev29",
+    "date": "2026-12-05",
+    "dataAsOf": "HubSpot + C4C Dec 5 · bi-portal Dec 3",
+    "nextReport": "2026-12-24"
+  },
+  "office": {
+    "y2026": {
+      "goal": 20357,
+      "sold": 16614,
+      "pct": 81.6,
+      "pctPrevious": 74.6,
+      "previousVersion": "v10",
+      "shows": 50
+    },
+    "handicraft2026": {
+      "goal": 15358,
+      "sold": 18067,
+      "pct": 117.6,
+      "unit": "sqm"
+    },
+    "all2026": {
+      "goal": 35715,
+      "sold": 34681,
+      "pct": 97.1,
+      "shows": 54
+    },
+    "y2027": {
+      "goal": 30804,
+      "sold": 14821,
+      "pct": 48.1,
+      "openPipeline": 4391,
+      "prognosisGermany": 18035
+    },
+    "handicraft2027": {
+      "goal": 240157,
+      "sold": 94277,
+      "pct": 39.3,
+      "unit": "sq ft",
+      "note": "4 US shows, HubSpot booth sq ft"
+    }
+  },
+  "handicraft": {
+    "summary": {
+      "y2026": {
+        "pct": 117.6,
+        "text": "18,067 of 15,358 sqm"
+      },
+      "y2027": {
+        "pct": 39.3,
+        "text": "94,277 of 240,157 sq ft booked"
+      }
+    },
+    "shows": [
+      {
+        "name": "h+h americas",
+        "loc": "Rosemont, IL",
+        "date": "May 5-7",
+        "year": 2027,
+        "unit": "sq ft",
+        "y2026": {
+          "goal": 89900,
+          "sold": 100685
+        },
+        "y2027": {
+          "goal": 105670,
+          "sold": 78177
+        },
+        "pipeline": 6050
+      },
+      {
+        "name": "Fiber+Fabric",
+        "loc": "Rosemont, IL",
+        "date": "Apr 30-May 2",
+        "year": 2027,
+        "unit": "sq ft",
+        "y2026": {
+          "goal": 29064,
+          "sold": 45016
+        },
+        "y2027": {
+          "goal": 54030,
+          "sold": 14750
+        },
+        "pipeline": 2050
+      },
+      {
+        "name": "h+h americas Fall Edition",
+        "loc": "Houston, TX",
+        "date": "Oct 27-29",
+        "year": 2027,
+        "unit": "sq ft",
+        "y2026": {
+          "goal": 40581,
+          "sold": 44215
+        },
+        "y2027": {
+          "goal": 37673,
+          "sold": 1350
+        },
+        "pipeline": 550
+      },
+      {
+        "name": "Fiber+Fabric Houston",
+        "loc": "Houston, TX",
+        "date": "Oct 22-24",
+        "year": 2027,
+        "unit": "sq ft",
+        "y2026": null,
+        "y2027": {
+          "goal": 42784,
+          "sold": 0
+        },
+        "pipeline": 700,
+        "note2026": "New for 2027"
+      },
+      {
+        "name": "h+h cologne",
+        "loc": "Cologne, DE",
+        "date": "Apr 2-4",
+        "year": 2027,
+        "unit": "sqm",
+        "y2026": {
+          "goal": 536,
+          "sold": 423
+        },
+        "y2027": {
+          "goal": 460,
+          "sold": 328.5
+        }
+      }
+    ]
+  },
+  "international": {
+    "summary": {
+      "y2026": {
+        "pct": 81.6,
+        "text": "16,614 of 20,357 sqm"
+      },
+      "y2027": {
+        "pct": 47.8,
+        "text": "14,493 of 30,344 sqm"
+      }
+    },
+    "shows": [
+      {
+        "name": "gamescom",
+        "loc": "Cologne, DE",
+        "date": "Aug 23-24",
+        "year": 2027,
+        "y2026": {
+          "goal": 9740.0,
+          "sold": 6650.0
+        },
+        "y2027": {
+          "goal": 6240.0,
+          "sold": 300.0
+        }
+      },
+      {
+        "name": "Anuga",
+        "loc": "Cologne, DE",
+        "date": "Oct 9-13",
+        "year": 2027,
+        "y2026": null,
+        "y2027": {
+          "goal": 6025.0,
+          "sold": 4243.75
+        },
+        "note2026": "No 2026 edition"
+      },
+      {
+        "name": "IDS",
+        "loc": "Cologne, DE",
+        "date": "Mar 16-20",
+        "year": 2027,
+        "y2026": null,
+        "y2027": {
+          "goal": 3620.0,
+          "sold": 3546.5
+        },
+        "note2026": "No 2026 edition"
+      },
+      {
+        "name": "Anuga FoodTec",
+        "loc": "Cologne, DE",
+        "date": "Feb 23-26",
+        "year": 2027,
+        "y2026": null,
+        "y2027": {
+          "goal": 2550.0,
+          "sold": 2199.0
+        },
+        "note2026": "No 2026 edition"
+      },
+      {
+        "name": "interzum / ISPA",
+        "loc": "Cologne, DE",
+        "date": "May 11-14",
+        "year": 2027,
+        "y2026": null,
+        "y2027": {
+          "goal": 2260.0,
+          "sold": 1672.92
+        },
+        "note2026": "No 2026 edition"
+      },
+      {
+        "name": "spoga+gafa",
+        "loc": "Cologne, DE",
+        "date": "Jun 15-17",
+        "year": 2027,
+        "y2026": {
+          "goal": 2125.0,
+          "sold": 1159.0
+        },
+        "y2027": {
+          "goal": 1200.0,
+          "sold": 150.0
+        }
+      },
+      {
+        "name": "Kind + Jugend",
+        "loc": "Cologne, DE",
+        "date": "Sep 7-9",
+        "year": 2027,
+        "y2026": {
+          "goal": 1600.0,
+          "sold": 2515.0
+        },
+        "y2027": {
+          "goal": 1674.0,
+          "sold": 240.0
+        }
+      },
+      {
+        "name": "ISM",
+        "loc": "Cologne, DE",
+        "date": "Jan 31-Feb 3",
+        "year": 2027,
+        "y2026": {
+          "goal": 1303.0,
+          "sold": 1422.75
+        },
+        "y2027": {
+          "goal": 1497.0,
+          "sold": 1481.0
+        }
+      },
+      {
+        "name": "FSB",
+        "loc": "Cologne, DE",
+        "date": "Oct 26-29",
+        "year": 2027,
+        "y2026": null,
+        "y2027": {
+          "goal": 1190.0,
+          "sold": 0.0
+        },
+        "note2026": "No 2026 edition"
+      },
+      {
+        "name": "dmexco",
+        "loc": "Cologne, DE",
+        "date": "Sep 22-23",
+        "year": 2027,
+        "y2026": {
+          "goal": 1010.0,
+          "sold": 785.0
+        },
+        "y2027": {
+          "goal": 1150.0,
+          "sold": 0.0
+        }
+      },
+      {
+        "name": "Eisenwarenmesse",
+        "loc": "Cologne, DE",
+        "date": "Mar 3-6",
+        "year": 2026,
+        "y2026": {
+          "goal": 1010.0,
+          "sold": 896.5
+        },
+        "y2027": null,
+        "note2027": "Not held in 2027"
+      },
+      {
+        "name": "Andina Pack",
+        "loc": "Bogotá, CO",
+        "date": "Nov 9-12",
+        "year": 2027,
+        "y2026": null,
+        "y2027": {
+          "goal": 784.0,
+          "sold": 160.5
+        },
+        "note2026": "No 2026 edition"
+      },
+      {
+        "name": "Alimentec",
+        "loc": "Bogotá, CO",
+        "date": "Jun 9-12",
+        "year": 2026,
+        "y2026": {
+          "goal": 640.0,
+          "sold": 784.34
+        },
+        "y2027": null,
+        "note2027": "Not held in 2027"
+      },
+      {
+        "name": "IDEM Singapore",
+        "loc": "Singapore",
+        "date": "Apr 17-19",
+        "year": 2026,
+        "y2026": {
+          "goal": 495.0,
+          "sold": 300.0
+        },
+        "y2027": null,
+        "note2027": "Not held in 2027"
+      },
+      {
+        "name": "THAIFEX-Anuga Asia",
+        "loc": "Bangkok, TH",
+        "date": "May 25-29",
+        "year": 2027,
+        "y2026": {
+          "goal": 305.0,
+          "sold": 450.0
+        },
+        "y2027": {
+          "goal": 484.0,
+          "sold": 168.0
+        }
+      },
+      {
+        "name": "ORGATEC",
+        "loc": "Cologne, DE",
+        "date": "Oct 27-30",
+        "year": 2026,
+        "y2026": {
+          "goal": 280.0,
+          "sold": 357.0
+        },
+        "y2027": null,
+        "note2027": "Not held in 2027"
+      },
+      {
+        "name": "Interzum Guangzhou",
+        "loc": "Guangzhou, CN",
+        "date": "Mar 28-31",
+        "year": 2027,
+        "y2026": {
+          "goal": 240.0,
+          "sold": 296.0
+        },
+        "y2027": {
+          "goal": 254.0,
+          "sold": 63.0
+        }
+      },
+      {
+        "name": "ISM Middle East",
+        "loc": "Dubai, AE",
+        "date": "Sep 14-16",
+        "year": 2027,
+        "y2026": {
+          "goal": 245.0,
+          "sold": 111.0
+        },
+        "y2027": {
+          "goal": 192.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "spoga horse",
+        "loc": "Cologne, DE",
+        "date": "Jan 30-Feb 1",
+        "year": 2027,
+        "y2026": {
+          "goal": 225.0,
+          "sold": 149.25
+        },
+        "y2027": {
+          "goal": 139.0,
+          "sold": 82.25
+        }
+      },
+      {
+        "name": "Anuga Select Brazil",
+        "loc": "São Paulo, BR",
+        "date": "Apr 6-8",
+        "year": 2027,
+        "y2026": {
+          "goal": 171.0,
+          "sold": 116.0
+        },
+        "y2027": {
+          "goal": 81.0,
+          "sold": 45.0
+        }
+      },
+      {
+        "name": "The Tire Cologne",
+        "loc": "Cologne, DE",
+        "date": "Jun 9-11",
+        "year": 2026,
+        "y2026": {
+          "goal": 170.0,
+          "sold": 88.0
+        },
+        "y2027": null,
+        "note2027": "Not held in 2027"
+      },
+      {
+        "name": "Intermot",
+        "loc": "Cologne, DE",
+        "date": "Feb 19-21",
+        "year": 2027,
+        "y2026": {
+          "goal": null,
+          "sold": null
+        },
+        "y2027": {
+          "goal": 150.0,
+          "sold": 0.0
+        },
+        "note2026": "Cancelled"
+      },
+      {
+        "name": "FSB Sports Show Riyadh",
+        "loc": "Riyadh, SA",
+        "date": "Jun 13-15",
+        "year": 2027,
+        "y2026": {
+          "goal": 150.0,
+          "sold": 96.0
+        },
+        "y2027": {
+          "goal": 54.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "CibusTec",
+        "loc": "Parma, IT",
+        "date": "Oct 27-30",
+        "year": 2026,
+        "y2026": {
+          "goal": 120.0,
+          "sold": 148.0
+        },
+        "y2027": null,
+        "note2027": "Not held in 2027"
+      },
+      {
+        "name": "IDEM Saudi Arabia",
+        "loc": "Riyadh, SA",
+        "date": "Sep 20-22",
+        "year": 2027,
+        "y2026": {
+          "goal": null,
+          "sold": null
+        },
+        "y2027": {
+          "goal": 100.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "Intl Hardware Fair Italy",
+        "loc": "Bergamo, IT",
+        "date": "May 5-6",
+        "year": 2027,
+        "y2026": null,
+        "y2027": {
+          "goal": 96.0,
+          "sold": 12.0
+        },
+        "note2026": "No 2026 edition"
+      },
+      {
+        "name": "Aquanale",
+        "loc": "Cologne, DE",
+        "date": "Oct 26-29",
+        "year": 2027,
+        "y2026": null,
+        "y2027": {
+          "goal": 80.0,
+          "sold": 0
+        },
+        "note2026": "No 2026 edition"
+      },
+      {
+        "name": "Intl Hardware Fair Colombia",
+        "loc": "Bogotá, CO",
+        "date": "Nov (date TBC)",
+        "year": 2027,
+        "y2026": {
+          "goal": 54.0,
+          "sold": null
+        },
+        "y2027": {
+          "goal": 78.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "IMM Cologne",
+        "loc": "Cologne, DE",
+        "date": "Jan 20-23",
+        "year": 2026,
+        "y2026": {
+          "goal": 75.0,
+          "sold": 0.0
+        },
+        "y2027": null,
+        "note2027": "Not held in 2027"
+      },
+      {
+        "name": "Interzum Jakarta",
+        "loc": "Jakarta, ID",
+        "date": "Sep 22-25",
+        "year": 2027,
+        "y2026": {
+          "goal": 9.0,
+          "sold": 12.0
+        },
+        "y2027": {
+          "goal": 60.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "Anuga South Africa",
+        "loc": "Cape Town, ZA",
+        "date": "Jun 22-24",
+        "year": 2027,
+        "y2026": null,
+        "y2027": {
+          "goal": 58.0,
+          "sold": 0
+        },
+        "note2026": "No 2026 edition"
+      },
+      {
+        "name": "La Feria del Diseño",
+        "loc": "Medellín, CO",
+        "date": "Sep 16-18",
+        "year": 2027,
+        "y2026": {
+          "goal": 30.0,
+          "sold": null
+        },
+        "y2027": {
+          "goal": 55.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "Interzum Bogotá",
+        "loc": "Bogotá, CO",
+        "date": "May 12-15",
+        "year": 2026,
+        "y2026": {
+          "goal": 50.0,
+          "sold": 45.0
+        },
+        "y2027": null,
+        "note2027": "Not held in 2027"
+      },
+      {
+        "name": "Intl Hardware Fair Saudi Arabia",
+        "loc": "Riyadh, SA",
+        "date": "Jun 13-15",
+        "year": 2027,
+        "y2026": {
+          "goal": 36.0,
+          "sold": null
+        },
+        "y2027": {
+          "goal": 42.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "PMR Expo",
+        "loc": "Cologne, DE",
+        "date": "Nov 23-25",
+        "year": 2027,
+        "y2026": {
+          "goal": 40.0,
+          "sold": 18.0
+        },
+        "y2027": {
+          "goal": 18.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "Anuga Select India",
+        "loc": "Mumbai, IN",
+        "date": "Sep 29-Oct 1",
+        "year": 2026,
+        "y2026": {
+          "goal": 38.0,
+          "sold": null
+        },
+        "y2027": null,
+        "note2027": "Not held in 2027"
+      },
+      {
+        "name": "Orgatec Tokyo",
+        "loc": "Tokyo, JP",
+        "date": "Jun 2-4",
+        "year": 2027,
+        "y2026": {
+          "goal": null,
+          "sold": null
+        },
+        "y2027": {
+          "goal": 36.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "Kind+Jugend Asean",
+        "loc": "Bangkok, TH",
+        "date": "Jun 11-13",
+        "year": 2026,
+        "y2026": {
+          "goal": 36.0,
+          "sold": null
+        },
+        "y2027": null,
+        "note2027": "Not held in 2027"
+      },
+      {
+        "name": "PLX Asia",
+        "loc": "Bangkok, TH",
+        "date": "Sep 7-9",
+        "year": 2027,
+        "y2026": null,
+        "y2027": {
+          "goal": 36.0,
+          "sold": 0
+        },
+        "note2026": "No 2026 edition"
+      },
+      {
+        "name": "ORGATEC Workspace Saudi Arabia",
+        "loc": "Riyadh, SA",
+        "date": "Sep 11-13",
+        "year": 2027,
+        "y2026": {
+          "goal": 25.0,
+          "sold": null
+        },
+        "y2027": {
+          "goal": 12.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "Interzum Forum Italy",
+        "loc": "Bergamo, IT",
+        "date": "Jun 4-5",
+        "year": 2026,
+        "y2026": {
+          "goal": 24.0,
+          "sold": 45.0
+        },
+        "y2027": null,
+        "note2027": "Not held in 2027"
+      },
+      {
+        "name": "Asia-Pacific Sourcing",
+        "loc": "Cologne, DE",
+        "date": "Mar 9-11",
+        "year": 2027,
+        "y2026": null,
+        "y2027": {
+          "goal": 24.0,
+          "sold": 12.0
+        },
+        "note2026": "No 2026 edition"
+      },
+      {
+        "name": "Anuga FoodTec India",
+        "loc": "Mumbai, IN",
+        "date": "Nov 26-28",
+        "year": 2027,
+        "y2026": {
+          "goal": 24.0,
+          "sold": null
+        },
+        "y2027": {
+          "goal": 18.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "PUERI Expo",
+        "loc": "São Paulo, BR",
+        "date": "Apr 6-8",
+        "year": 2027,
+        "y2026": {
+          "goal": 18.0,
+          "sold": null
+        },
+        "y2027": {
+          "goal": 15.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "Intl Hardware Fair Indonesia",
+        "loc": "Jakarta, ID",
+        "date": "Sep 22-25",
+        "year": 2027,
+        "y2026": {
+          "goal": 18.0,
+          "sold": null
+        },
+        "y2027": {
+          "goal": 18.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "IDEC Indonesia",
+        "loc": "Jakarta, ID",
+        "date": "Nov 19-21",
+        "year": 2027,
+        "y2026": null,
+        "y2027": {
+          "goal": 18.0,
+          "sold": 0
+        },
+        "note2026": "No 2026 edition"
+      },
+      {
+        "name": "ISM Japan",
+        "loc": "Tokyo, JP",
+        "date": "Apr 13-15",
+        "year": 2027,
+        "y2026": {
+          "goal": 18.0,
+          "sold": 27.0
+        },
+        "y2027": {
+          "goal": null,
+          "sold": 9.0
+        }
+      },
+      {
+        "name": "spoga dog",
+        "loc": "Cologne, DE",
+        "date": "Jan 30-Feb 1",
+        "year": 2027,
+        "y2026": null,
+        "y2027": {
+          "goal": 15.0,
+          "sold": 0
+        },
+        "note2026": "No 2026 edition"
+      },
+      {
+        "name": "China Intl Hardware Show",
+        "loc": "Shanghai, CN",
+        "date": "Sep (date TBC)",
+        "year": 2027,
+        "y2026": {
+          "goal": 12.0,
+          "sold": 15.0
+        },
+        "y2027": {
+          "goal": 12.0,
+          "sold": 0
+        }
+      },
+      {
+        "name": "FSB Forum Italy",
+        "loc": "Bergamo, IT",
+        "date": "Nov 11-12",
+        "year": 2026,
+        "y2026": {
+          "goal": 12.0,
+          "sold": 24.0
+        },
+        "y2027": null,
+        "note2027": "Not held in 2027"
+      },
+      {
+        "name": "Thaifex Horec Asia",
+        "loc": "Bangkok, TH",
+        "date": "Mar 2-5",
+        "year": 2027,
+        "y2026": {
+          "goal": null,
+          "sold": 0.0
+        },
+        "y2027": {
+          "goal": 9.0,
+          "sold": 9.0
+        }
+      },
+      {
+        "name": "Anuga Select China",
+        "loc": "China",
+        "date": "Apr 27",
+        "year": 2026,
+        "y2026": {
+          "goal": 9.0,
+          "sold": null
+        },
+        "y2027": null,
+        "note2027": "Not held in 2027"
+      }
+    ]
+  }
+}
