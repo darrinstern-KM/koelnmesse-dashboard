@@ -4,7 +4,7 @@
 
 A single-page, live office dashboard designed for continuous display on the 75" TV in the Chicago office (Amazon Fire TV Stick 4K Max). Combines team calendar, upcoming Koelnmesse shows, live weather + FX, industry + press headlines, top news across four regions, quote/word of the day, a live Sky News video feed, and a rolling news ticker — all on one 1920×1080 screen designed to be read from across the room.
 
-**Live URL:** [`https://darrinstern-km.github.io/koelnmesse-dashboard/dashboard.html`](https://darrinstern-km.github.io/koelnmesse-dashboard/dashboard.html)
+**Live URL:** [`https://koelnmesse-inc.github.io/koelnmesse-dashboard/dashboard.html`](https://koelnmesse-inc.github.io/koelnmesse-dashboard/dashboard.html)
 
 ---
 
@@ -65,14 +65,14 @@ Plus ambient context: local time in Chicago and Köln, current weather in both c
                              │  commits dashboard-data.json
                              ▼
               ┌─────────────────────────────────┐
-              │  darrinstern-KM/                │
+              │  Koelnmesse-inc/                │
               │  koelnmesse-dashboard (main)    │
               └──────────────┬──────────────────┘
                              │  ~30s auto-publish
                              ▼
               ┌─────────────────────────────────┐
               │  GitHub Pages (public)          │
-              │  darrinstern-km.github.io/…     │
+              │  koelnmesse-inc.github.io/…     │
               └──────────────┬──────────────────┘
                              │  fetch on load + every 30 min
                              ▼
@@ -134,7 +134,7 @@ Only two files matter. Everything else is documentation.
 Most day-to-day content (OOO, news, KM press) updates automatically at 6am. Nothing to do.
 
 **Ad-hoc edit of `dashboard-data.json`** (e.g., manual override of a news headline):
-1. Edit the file in the GitHub UI at `github.com/darrinstern-KM/koelnmesse-dashboard/blob/main/dashboard-data.json`
+1. Edit the file in the GitHub UI at `github.com/Koelnmesse-inc/koelnmesse-dashboard/blob/main/dashboard-data.json`
 2. Commit to `main`
 3. Fire Stick picks it up within 30 minutes (or force reload)
 
@@ -159,8 +159,8 @@ Edit `CONFIG.holidays[]`. Review each January.
 ## Deployment
 
 - **Hosting:** GitHub Pages, served from the `main` branch, root folder
-- **Repo:** `darrinstern-KM/koelnmesse-dashboard`
-- **Domain:** `darrinstern-km.github.io` (default GitHub Pages URL)
+- **Repo:** `Koelnmesse-inc/koelnmesse-dashboard` (moved from `darrinstern-KM` on 2026-12-11; the old Pages URL no longer works)
+- **Domain:** `koelnmesse-inc.github.io` (default GitHub Pages URL)
 - **Custom domain option:** none currently; could point `dashboard.koelnmesse.us` at Pages if IT sets up DNS
 - **TLS:** GitHub-provided, auto-renewed
 - **Fire Stick browser:** Amazon Silk (identified as `AFTCA002`)
@@ -173,6 +173,7 @@ Edit `CONFIG.holidays[]`. Review each January.
 | Version | Date | Notes |
 |---|---|---|
 | **v5.0** | 2026-12-07 | 2026 Results → 2027 track by show (Handicraft page + paged shows outside the US), Office Overview rebuilt as 2026 final vs 2027 booked, sales data moved to `sales-data.json`; Upcoming Shows column and Featured Show spotlight removed so upcoming shows appear once (show wall); globe.gl dropped |
+| v5.0.1 | 2026-12-11 | Repo moved to the `Koelnmesse-inc` organization; live URL is now `koelnmesse-inc.github.io/koelnmesse-dashboard/dashboard.html` |
 | v4.x | Nov 2026 | Sales Report Office Overview, live-show ribbon, JSON show list, last-good fallbacks |
 | **v2.0** | 2026-09-03 | JSON schema mismatch fix (accepts old + new shapes); ticker de-duped vs news cards (now shows industry + KM press with date labels); Sky News replaces NBC News NOW; version badge added; 3am Chicago reload trigger added; repo migrated from personal `darrinstern` to `darrinstern-KM`; wired via new Zapier connection |
 | v1.x | May–Aug 2026 | Iterative build: TV channel iterations (Bloomberg → Yahoo Finance → NBC → Sky), social wall added then replaced by Featured Show Spotlight, viewport diagnostic added and removed, Wort des Tages truncation fixes, layout restructure for PIP + news row, JSON-driven data pipeline (moved OOO + news off client-side RSS), Zapier SharePoint pipeline (later replaced by GitHub Pages), favicon added, anti-sleep Wake Lock + heartbeat added, Bloomberg captions forcer, 3-tier logo strategy (real logos → favicon@256 → wordmark fallback) |
@@ -208,7 +209,7 @@ Not committed — ideas parked for future versions:
 - **Product owner:** Darrin Stern (Managing Director, Koelnmesse Inc. Chicago)
 - **Content maintenance:** happens automatically via the 6am scheduled sync task (Claude Code + Zapier)
 - **Layout/feature changes:** manual edits to `dashboard.html`, versioned above
-- **Repo access:** `darrinstern-KM` GitHub account owns the repo
+- **Repo access:** the `Koelnmesse-inc` GitHub organization owns the repo. Zapier is approved under the org's third-party access policy; the sync tasks push through the `darrinstern-KM` Zapier connection
 - **If something breaks:** most issues resolve by force-reloading the Fire Stick browser (long-press remote → refresh). Persistent issues → edit locally, re-upload `dashboard.html`.
 
 ---
