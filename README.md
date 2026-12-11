@@ -159,7 +159,8 @@ Edit `CONFIG.holidays[]`. Review each January.
 ## Deployment
 
 - **Hosting:** GitHub Pages, served from the `main` branch, root folder
-- **Repo:** `Koelnmesse-inc/koelnmesse-dashboard` (moved from `darrinstern-KM` on 2026-12-11; the old Pages URL no longer works)
+- **Repo:** `Koelnmesse-inc/koelnmesse-dashboard`
+- **Moved 2026-12-11:** from `darrinstern-KM` to the `Koelnmesse-inc` organization. The old `darrinstern-km.github.io` URL no longer works; the Fire Stick must use the live URL above.
 - **Domain:** `koelnmesse-inc.github.io` (default GitHub Pages URL)
 - **Custom domain option:** none currently; could point `dashboard.koelnmesse.us` at Pages if IT sets up DNS
 - **TLS:** GitHub-provided, auto-renewed
@@ -173,7 +174,6 @@ Edit `CONFIG.holidays[]`. Review each January.
 | Version | Date | Notes |
 |---|---|---|
 | **v5.0** | 2026-12-07 | 2026 Results → 2027 track by show (Handicraft page + paged shows outside the US), Office Overview rebuilt as 2026 final vs 2027 booked, sales data moved to `sales-data.json`; Upcoming Shows column and Featured Show spotlight removed so upcoming shows appear once (show wall); globe.gl dropped |
-| v5.0.1 | 2026-12-11 | Repo moved to the `Koelnmesse-inc` organization; live URL is now `koelnmesse-inc.github.io/koelnmesse-dashboard/dashboard.html` |
 | v4.x | Nov 2026 | Sales Report Office Overview, live-show ribbon, JSON show list, last-good fallbacks |
 | **v2.0** | 2026-09-03 | JSON schema mismatch fix (accepts old + new shapes); ticker de-duped vs news cards (now shows industry + KM press with date labels); Sky News replaces NBC News NOW; version badge added; 3am Chicago reload trigger added; repo migrated from personal `darrinstern` to `darrinstern-KM`; wired via new Zapier connection |
 | v1.x | May–Aug 2026 | Iterative build: TV channel iterations (Bloomberg → Yahoo Finance → NBC → Sky), social wall added then replaced by Featured Show Spotlight, viewport diagnostic added and removed, Wort des Tages truncation fixes, layout restructure for PIP + news row, JSON-driven data pipeline (moved OOO + news off client-side RSS), Zapier SharePoint pipeline (later replaced by GitHub Pages), favicon added, anti-sleep Wake Lock + heartbeat added, Bloomberg captions forcer, 3-tier logo strategy (real logos → favicon@256 → wordmark fallback) |
